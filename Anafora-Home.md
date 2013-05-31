@@ -1,4 +1,4 @@
-## About Anafora
+### About Anafora
 
 Anafora (pronounced "a-nuh-FOUR-uh", /ænəˈfɔɹə/) is a new annotation tool written at the University of Colorado designed to be a lightweight, flexible annotation solution which is easy to deploy for large and small projects.  Previous tools (Protege/Knowtator, eHost) have been written primarily with local annotation in mind, running as native, local applications and reading complex file or folder structures.  This limits cross-platform deployment and requires the annotated data to be stored locally on machines, complicating data-use agreements and increasing data fragmentation.  Alternatively, these programs can be run remotely via X-windows, but this increases latency and leaves annotation vulnerable to any connectivity interruptions.
 
@@ -10,7 +10,7 @@ Most importantly, though, Anafora has been designed to offer an efficient and le
 
 Anafora provides annotation projects, simple or complex, with an easy-to-use single, lightweight and open-source solution to all spanned and spanless annotation needs.
 
-## How Anafora's web-based annotation works
+### How Anafora's web-based annotation works
 
 Anafora is a secure, web-based tool.  Once properly installed on a remote server, it can be accessed from anywhere with a web browser, and no part of the document being annotated is saved to the local machine.  
 
@@ -20,9 +20,9 @@ As you annotate, your annotations (only the numerical spans, annotation IDs, and
 
 When you finish a session, you'll want to use the ``save'' command and exit the browser.  By doing that, you'll know that your work is safe.
 
-## Requirements 
+### Requirements 
 
-### Server Requirements
+#### Server Requirements
 
 To install Anafora on your machine as a central repository for an annotation project, you'll need:
 
@@ -31,7 +31,7 @@ To install Anafora on your machine as a central repository for an annotation pro
 * Django
 (more details pending)
 
-### User-level requirements
+#### User-level requirements
 
 In order to run Anafora as an end user/annotator, you'll need:
 
@@ -40,6 +40,6 @@ In order to run Anafora as an end user/annotator, you'll need:
 * An account set up on the server hosting Anafora (which is a member of the requisite groups)
 *  For adjudication and access to other annotators' data, you must be a member of the "anaforaadmin" group on the server on which Anafora is installed.
 
-## Download Anafora
+### Download Anafora
 
 Anafora is Free and Open Source, released under the Apache License.  All code is available from [our website](https://github.com/weitechen/anafora).
