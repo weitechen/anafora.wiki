@@ -43,3 +43,5 @@ In order to run Anafora as an end user/annotator, you'll need:
 ### Download Anafora
 
 Anafora is Free and Open Source, released under the Apache License.  All code is available from [our website](https://github.com/weitechen/anafora).
+
+Our user/administrator manual is available from this site, or at [http://vwl.me/AnaforaManual.pdf](http://vwl.me/AnaforaManual.pdf).
