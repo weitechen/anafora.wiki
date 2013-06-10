@@ -16,3 +16,6 @@ Yes!  Anafora has been designed to show overlapping spans with a double-bordered
 
 #### Does Anafora read and display syntax trees?
 Anafora reads from plaintext files, and does no parsing or processing of the data within.  So, although the plaintext tree files can be read into the program, they will be displayed as they are, and annotators will not be able to interact with nodes or labels beyond selecting spans.
+
+#### Does Anafora allow you to put relations into relations (or include a pointer to a relation)?
+Not at the present time.  That said, if this is a requirement for your project, the best approach is to add a Text input box as a property of the relation/entity, and then simply copy and paste the relation's unique ID into that box.  This way, the link is available in the raw data, although the tool does not check for removed relations, etc.
