@@ -6,8 +6,9 @@ Anafora is Free and Open Source, released under the Apache License.  Our source 
 
 ### User/Administrator Information
 
-The [Anafora User/Administrator Manual (PDF)](https://github.com/weitechen/anafora/blob/master/documentation/AnaforaManual.pdf?raw=true) contains our FAQ, as well as instructions for Annotators, Administrators, and Installation.  
+The [Anafora User/Administrator Manual (PDF)](https://github.com/weitechen/anafora/blob/master/documentation/AnaforaManual.pdf?raw=true) contains instructions for Annotators, Administrators, and Installation.  
 
 ### Frequently Asked Questions (FAQ)
 
-Please see our [FAQ](
+Please see our [FAQ](https://github.com/weitechen/anafora/wiki/FAQ) for a complete listing of questions.
+
