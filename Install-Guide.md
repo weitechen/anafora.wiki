@@ -17,6 +17,10 @@ AuthName "anafora-domain"
 AuthDigestProvider file
 AuthUserFile /path/anafora.htdigest
 Require valid-user
+
+RewriteEngine On
+RewriteBase /anafora-ec2/
+RewriteRule ^(wsgi\.py/.*)$ - [L]
 ```
 * mod_auth_ldap
     
