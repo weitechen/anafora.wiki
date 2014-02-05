@@ -25,3 +25,19 @@ Require valid-user
 
 ## Install mod_wsgi
 [mod_wsgi](http://code.google.com/p/modwsgi/)
+
+## clone the latest code from github
+
+# Configuration
+## Edit your wsgi.py file
+   Add the main directory to the sys path
+
+   ``sys.path.append('/path_to_anafora/anafora/src/main')``
+
+## Edit the settings.py file
+   Edit the settings.py  in anafora/src/main/web
+   * **TEMPLATE_DIRS**: The path to the template directory, ex: /path_to_anafora/anafora/src/Templates
+   * **ANAFORA_PROJECT_FILE_ROOT**: Path to the project file root directory. ex: /path_to_anafora/anafora/sample\ data
+   * **GROUP_FILE**: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
+   * **ADMIN_GROUPNAME**: Assign the name of the administrator group.
+   * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
