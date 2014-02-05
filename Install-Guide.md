@@ -40,6 +40,7 @@ RewriteRule ^(wsgi\.py/.*)$ - [L]
 
 ## Edit the settings.py file
    Edit the settings.py  in anafora/src/main/web
+   * **SECRET_KEY**: Enter a secret string, and never share to anyone else
    * **TEMPLATE_DIRS**: The path to the template directory, ex: /path_to_anafora/anafora/src/Templates
    * **ANAFORA_PROJECT_FILE_ROOT**: Path to the project file root directory. ex: /path_to_anafora/anafora/sample\ data
    * **GROUP_FILE**: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
