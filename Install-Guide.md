@@ -48,4 +48,4 @@ RewriteRule ^(wsgi\.py/.*)$ - [L]
    * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
 
 ## Setup the ACL for project data repository
-### Set "www-data" or "nobody" to rwx to any of the files and directory
+   Set "www-data" or "nobody" to rwx to any of the files and directory
