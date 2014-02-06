@@ -46,3 +46,6 @@ RewriteRule ^(wsgi\.py/.*)$ - [L]
    * **GROUP_FILE**: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
    * **ADMIN_GROUPNAME**: Assign the name of the administrator group.
    * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
+
+## Setup the ACL for project data repository
+### Set "www-data" or "nobody" to rwx to any of the files and directory
