@@ -7,6 +7,19 @@ Apache web server is the recommend one.
 * setup mod_auth_digest module
   1. Load the auth_digest_module
   2. Create auth_user file with [htdigest](http://httpd.apache.org/docs/2.2/mod/mod_auth_digest.html) command
+
+   Setting the Web server configuration file (ex. apache2.conf), ex.
+
+```
+<Location /anafora>
+AuthType Digest
+AuthName "anafora"
+AuthDigestProvider file
+AuthUserFile /path_to_hidgest_file/anafora.htdigest
+Require valid-user
+</Location>
+```
+
   3. Test it
 
 * mod_auth_ldap
@@ -50,6 +63,13 @@ application = django.core.handlers.wsgi.WSGIHandler()
    * **GROUP_FILE**: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
    * **ADMIN_GROUPNAME**: Assign the name of the administrator group.
    * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
+
+## Edit the Web Server Configure file
+   ex. apache2.conf
+
+   Alias all the anafora connection to wsgi.py
+
+   ``WSGIScriptAlias /anafora /path_to_anafora_site/wsgi.py``
 
 ## Setup the ACL for project data repository
    Grant "www-data" or "nobody" to rwx to any of the files and directory
