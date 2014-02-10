@@ -7,22 +7,10 @@ Apache web server is the recommend one.
 * setup mod_auth_digest module
   1. Load the auth_digest_module
   2. Create auth_user file with [htdigest](http://httpd.apache.org/docs/2.2/mod/mod_auth_digest.html) command
-  3. Setup the .htaccess file.
+  3. Test it
 
-   Example:
-    
-```
-AuthType Digest
-AuthName "anafora-domain"
-AuthDigestProvider file
-AuthUserFile /path/anafora.htdigest
-Require valid-user
-
-RewriteEngine On
-RewriteBase /anafora/
-RewriteRule ^(wsgi\.py/.*)$ - [L]
-```
 * mod_auth_ldap
+   Use your own ldap authentation server to login
     
 ## Install Django
 [Check here](https://docs.djangoproject.com/en/dev/intro/install/)
@@ -30,16 +18,32 @@ RewriteRule ^(wsgi\.py/.*)$ - [L]
 ## Install mod_wsgi
 [mod_wsgi](http://code.google.com/p/modwsgi/)
 
-## clone the latest code from github
+## Clone or download the [latest release](https://github.com/weitechen/anafora/releases/) file
 
 # Configuration
-## Edit your wsgi.py file
+## Setting your wsgi.py file
    Add the main directory to the sys path
 
    ``sys.path.append('/path_to_anafora/anafora/src/main')``
 
+   Example wsgi.py file
+```
+import os, sys
+
+if '/path_to_anafora/anafora/src/main' not in sys.path:
+        sys.path.append('/path_to_anafora/anafora/src/main')
+
+os.environ['DJANGO_SETTINGS_MODULE'] = 'web.settings'
+
+import django.core.handlers.wsgi
+application = django.core.handlers.wsgi.WSGIHandler()
+```
+
+   Store yoour wsgi.py file to the directory that Web Server reachable
+
 ## Edit the settings.py file
-   Edit the settings.py  in anafora/src/main/web
+   Edit the settings.py (in anafora/src/main/web) with the following variables:
+   * **ROOT_URL**: Setting the path to access your Anafora site. ex: '/anafora'
    * **SECRET_KEY**: Enter a secret string, and never share to anyone else
    * **TEMPLATE_DIRS**: The path to the template directory, ex: /path_to_anafora/anafora/src/Templates
    * **ANAFORA_PROJECT_FILE_ROOT**: Path to the project file root directory. ex: /path_to_anafora/anafora/sample\ data
@@ -48,4 +52,7 @@ RewriteRule ^(wsgi\.py/.*)$ - [L]
    * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
 
 ## Setup the ACL for project data repository
-   Set "www-data" or "nobody" to rwx to any of the files and directory
+   Grant "www-data" or "nobody" to rwx to any of the files and directory
+
+## Try your first time to access Anafora
+   ex: http://url/anafora
