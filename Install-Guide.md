@@ -4,7 +4,7 @@
 Apache web server is the recommend one.
 
 ### Choose Authentication
-* mod_auth_digest
+* setup mod_auth_digest module
   1. Load the auth_digest_module
   2. Create auth_user file with [htdigest](http://httpd.apache.org/docs/2.2/mod/mod_auth_digest.html) command
   3. Setup the .htaccess file.
