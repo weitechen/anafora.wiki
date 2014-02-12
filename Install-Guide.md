@@ -54,6 +54,12 @@ application = django.core.handlers.wsgi.WSGIHandler()
 
    Store yoour wsgi.py file to the directory that Web Server reachable
 
+## Alias the static file
+   Django wouldn't handle all the static files (JavaScript, css, and images, etc.) We need to config the alias to the static directory. Add this following line to your alias configuration file:
+
+``Alias /anafora/static /path_to_anafora/anafora/src/main/static``
+
+
 ## Edit the settings.py file
    Edit the settings.py (in anafora/src/main/web) with the following variables:
    * **ROOT_URL**: Setting the path to access your Anafora site. ex: '/anafora'
