@@ -1,84 +1,74 @@
-# This is an install guide for Anafora
+# Install Anafora Prerequisites
+1. [Apache Httpd](http://httpd.apache.org/)
+2. [Django](https://www.djangoproject.com/)
+3. [mod_wsgi](http://www.modwsgi.org/)
 
-## Install Web server
-Apache web server is the recommend one.
+# Install Anafora
+Download Anafora somewhere to your server (e.g., `/var/www/anafora/`) by either:
 
-### Choose Authentication
-* setup mod_auth_digest module
-  1. Load the auth_digest_module
-  2. Create auth_user file with [htdigest](http://httpd.apache.org/docs/2.2/mod/mod_auth_digest.html) command
+* Cloning [the Anafora repository](https://github.com/weitechen/anafora), or
+* Downloading and unzipping [the latest Anafora release](https://github.com/weitechen/anafora/releases/)
 
-   Setting the Web server configuration file (ex. apache2.conf), ex.
+# Configure Apache web server
+You will need to make changes to your Apache configuration file (e.g., `/etc/apache2/apache2.conf`) to point Apache the Django framework and to select the type of authentication for Anafora to use.
 
-```
-<Location /anafora>
-AuthType Digest
-AuthName "anafora"
-AuthDigestProvider file
-AuthUserFile /path_to_hidgest_file/anafora.htdigest
-Require valid-user
-</Location>
-```
+## Configure Django and mod_wsgi
+Add the following to your Apache configuration file (e.g., `/etc/apache2/apache2.conf`)
 
-  3. Test it
+    Alias /anafora/static /path_to_anafora/src/main/static
+    WSGIScriptAlias /anafora /path_to_anafora/src/main/web/wsgi.py
+    WSGIPythonPath /path_to_anafora/src/main
 
-* mod_auth_ldap
-   Use your own ldap authentation server to login
-    
-## Install Django
-[Check here](https://docs.djangoproject.com/en/dev/intro/install/)
+This will:
 
-## Install mod_wsgi
-[mod_wsgi](http://code.google.com/p/modwsgi/)
+1. Make available all the static files (JavaScript, CSS, images, etc.) which are not handled by Django
+2. Identify the Django script that should be used by `mod_wsgi`
+3. Place the Anafora code on the `PYTHONPATH` so that it can be found by `mod_wsgi`
 
-## Clone or download the [latest release](https://github.com/weitechen/anafora/releases/) file
+## Configure authentication
+If you are using digest authentication, enable [mod_auth_digest](http://httpd.apache.org/docs/2.4/mod/mod_auth_digest.html) if it is not already enabled, then [create an anafora.htdigest file](http://httpd.apache.org/docs/2.4/en/programs/htdigest.html), and add something like the following to your Apache configuration file:
 
-# Configuration
-## Setting your wsgi.py file
-   Add the main directory to the sys path
+    <Location /anafora>
+    AuthType Digest
+    AuthName "anafora"
+    AuthDigestProvider file
+    AuthUserFile /path_to_anafora/anafora.htdigest
+    Require valid-user
+    </Location>
 
-   ``sys.path.append('/path_to_anafora/anafora/src/main')``
+If you are using LDAP authentication, enable [mod_authnz_ldap](http://httpd.apache.org/docs/2.4/mod/mod_authnz_ldap.html) if it is not already enabled, then comment out the line with `'annotate.anaforaAuthMiddleware.AnaforaAuthMiddleware'` in `/path_to_anafora/src/main/web/settings.py`, and add something like the following to your Apache configuration file:
 
-   Example wsgi.py file
-```
-import os, sys
+    <Location /anafora>
+    AuthType Basic
+    AuthName "anafora"
+    AuthBasicProvider ldap
+    AuthLDAPURL "ldap://ldap.example.com:389/o=example.com"
+    Require valid-user
+    </Location>
 
-if '/path_to_anafora/anafora/src/main' not in sys.path:
-        sys.path.append('/path_to_anafora/anafora/src/main')
+# Configure Anafora
+You will need to modify Anafora's `settings.py` file and configure permissions for the projects directory where annotated corpora will be stored.
 
-os.environ['DJANGO_SETTINGS_MODULE'] = 'web.settings'
+## Configure Anafora settings
+Edit the following variables in `/path_to_anafora/src/main/web/settings.py`:
 
-import django.core.handlers.wsgi
-application = django.core.handlers.wsgi.WSGIHandler()
-```
+* `ROOT_URL`: Setting the path to access your Anafora site. ex: '/anafora'
+* `SECRET_KEY`: Enter a secret string, and never share with anyone else
+* `TEMPLATE_DIRS`: The path to the template directory, ex: `/path_to_anafora/src/Templates`
+* `ANAFORA_PROJECT_FILE_ROOT`: Path to the project file root directory. ex: /path_to_anafora/sample data/sampleanaforaprojectfile`
+* `GROUP_FILE`: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
+* `ADMIN_GROUPNAME`: Assign the name of the administrator group.
+* `ANAFORA_PROJECT_SETTING_FILENAME`: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
 
-   Store yoour wsgi.py file to the directory that Web Server reachable
+## Configure Anafora permissions
+More details are provided in the [Anafora Manual](https://github.com/weitechen/anafora/blob/master/documentation/AnaforaManual.pdf?raw=true), but in short:
 
-## Alias the static file
-   Django wouldn't handle all the static files (JavaScript, css, and images, etc.) We need to config the alias to the static directory. Add this following line to your alias configuration file (e.g., alias.conf in your apache mods directory):
+    chgrp -R anaforaadmin *
+    setfacl -R  -m u:nobody:rwx *
+    chmod -R 770 *
+    find -type d -exec chmod g+s {} \;
 
-``Alias /anafora/static /path_to_anafora/anafora/src/main/static``
+You may need to use `www-data` instead of `nobody` depending on your Apache configuration.
 
-
-## Edit the settings.py file
-   Edit the settings.py (in anafora/src/main/web) with the following variables:
-   * **ROOT_URL**: Setting the path to access your Anafora site. ex: '/anafora'
-   * **SECRET_KEY**: Enter a secret string, and never share to anyone else
-   * **TEMPLATE_DIRS**: The path to the template directory, ex: /path_to_anafora/anafora/src/Templates
-   * **ANAFORA_PROJECT_FILE_ROOT**: Path to the project file root directory. ex: /path_to_anafora/anafora/sample\ data
-   * **GROUP_FILE**: Assign this value if you use the HTDIGEST auth. Otherwise, comment this line. The group file format is followed by the Apache [auth_group_file](http://httpd.apache.org/docs/current/mod/mod_authz_groupfile.html#authgroupfile) format.
-   * **ADMIN_GROUPNAME**: Assign the name of the administrator group.
-   * **ANAFORA_PROJECT_SETTING_FILENAME**: Assign the file name that had the data repository setting file which must be located on the root of the repository directory.
-
-## Edit the Web Server Configure file
-   ex. apache2.conf
-
-   Alias all the anafora connection to wsgi.py
-
-   ``WSGIScriptAlias /anafora /path_to_anafora_site/wsgi.py``
-
-## Setup the ACL for project data repository
-   Grant "www-data" or "nobody" to rwx to any of the files and directory
-
-## Try your first time to access Anafora
-   ex: http://url/anafora
+# Open anafora in a browser
+Test your installation by visiting http://your_domain/anafora
